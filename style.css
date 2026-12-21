@@ -1,223 +1,963 @@
-/* Famolavolana ankapobeny */
+
+:root {
+    --navy: #101d35;
+    --blue: #2878d0;
+    --teal: #16b8a6;
+    --ink: #1c2b42;
+    --muted: #8491a5;
+    --line: #e9eef5;
+    --bg: #f4f7fb;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #f4f6f9;
-    color: #333;
-    padding: 20px;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    font-size: 14px;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 30px;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-header h1 {
-    color: #2c3e50;
-    font-size: 2rem;
+.app-shell {
+    min-height: 100vh;
 }
 
-header p {
-    color: #7f8c8d;
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    width: 248px;
+    padding: 28px 18px 20px;
+    color: #dbe6f5;
+    background: var(--navy);
 }
 
-/* Layout an'ny Dashboard mampiasa CSS Grid */
-.dashboard-container {
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 38px;
+}
+
+.brand-mark {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, #24c5b2, #2878d0);
+    font-size: 21px;
+    font-weight: 800;
 }
 
-/* Endriky ny Cards */
-.card {
-    background-color: #ffffff;
-    padding: 25px;
+.brand strong,
+.brand small {
+    display: block;
+    letter-spacing: 1.3px;
+}
+
+.brand strong {
+    color: white;
+    font-size: 13px;
+}
+
+.brand small {
+    margin-top: 3px;
+    color: #8fa4c2;
+    font-size: 9px;
+}
+
+.side-label {
+    padding: 0 12px 12px;
+    color: #7185a3;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.side-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: #aab9cf;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: #213b60;
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 #27c3b0;
+}
+
+.nav-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    color: #8fa9ca;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-note {
+    display: flex;
+    gap: 10px;
+    padding: 13px 11px;
+    border: 1px solid #2a3d5a;
     border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border-left: 5px solid #3498db;
+    background: #172945;
 }
 
-.card h3 {
-    font-size: 1.1rem;
-    color: #7f8c8d;
-    margin-bottom: 15px;
+.note-icon {
+    display: grid;
+    flex: 0 0 20px;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: #8ce1d6;
+    background: #254b60;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.valeur-data {
-    font-size: 2.2rem;
-    font-weight: bold;
-    color: #2c3e50;
+.sidebar-note strong {
+    color: #e8f0fb;
+    font-size: 11px;
 }
 
-.tendance.haut {
-    color: #27ae60;
+.sidebar-note p {
+    margin-top: 5px;
+    color: #91a3bd;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 17px 8px 0;
+    border-top: 1px solid #293b57;
+}
+
+.avatar,
+.top-avatar {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #d9fbf5;
+    background: #245b67;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.profile strong,
+.profile small {
+    display: block;
+}
+
+.profile strong {
+    color: #f0f5fc;
+    font-size: 11px;
+}
+
+.profile small {
+    margin-top: 3px;
+    color: #8fa1bb;
+    font-size: 10px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    max-width: 1600px;
+    min-height: 100vh;
+    margin-left: 248px;
+    padding: 0 38px 25px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 66px;
+    border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb {
+    color: #9aa5b5;
+    font-size: 11px;
+}
+
+.breadcrumb span {
+    padding: 0 8px;
+    color: #c4ccd7;
+}
+
+.breadcrumb strong {
+    color: #4d5c71;
+    font-weight: 600;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7e8ba0;
+    font-size: 10px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #20b99f;
+    box-shadow: 0 0 0 4px #e0f7f2;
+}
+
+.top-avatar {
+    width: 29px;
+    height: 29px;
+    margin-left: 12px;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px 0 25px;
+}
+
+.eyebrow {
+    margin-bottom: 7px;
+    color: #279b9c;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+h1,
+h2 {
+    font-family: Manrope, "Segoe UI", sans-serif;
+}
+
+h1 {
+    color: #192b45;
+    font-size: clamp(23px, 3vw, 29px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    margin-top: 7px;
+    color: #8793a5;
+    font-size: 12px;
+}
+
+.heading-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid #e6edf5;
+    border-radius: 10px;
+    background: white;
+}
+
+.date-icon {
+    color: #2b91a0;
+    font-size: 19px;
+}
+
+.heading-date small,
+.heading-date strong {
+    display: block;
+}
+
+.heading-date small {
+    color: #99a4b4;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.heading-date strong {
+    margin-top: 3px;
+    color: #43536a;
+    font-size: 11px;
+}
+
+/* KPI CARDS */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kpi-card,
+.panel {
+    border: 1px solid #edf1f6;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 8px 28px rgba(25, 48, 82, .055);
+}
+
+.kpi-card {
+    min-height: 137px;
+    padding: 18px 19px;
+}
+
+.kpi-card.featured {
+    color: white;
+    border-color: transparent;
+    background: linear-gradient(125deg, #17395e, #1d6c86);
+}
+
+.kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #8290a3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.featured .kpi-top {
+    color: #d1e4f0;
+}
+
+.kpi-icon {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+    color: #238eae;
+    background: #eaf7fa;
+    font-size: 15px;
+}
+
+.kpi-icon.gold {
+    color: #bb8b26;
+    background: #fff7e5;
+}
+
+.kpi-icon.purple {
+    color: #8b70c9;
+    background: #f3efff;
+}
+
+.kpi-icon.teal {
+    color: #159e8e;
+    background: #e8f8f4;
+}
+
+.featured .kpi-icon {
+    color: white;
+    background: #ffffff20;
+}
+
+.kpi-value {
+    margin-top: 13px;
+    color: #1c2c45;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.featured .kpi-value {
+    color: white;
+}
+
+.kpi-value small {
+    margin-left: 4px;
+    color: #9aa6b7;
+    font-size: 10px;
     font-weight: 500;
 }
 
-/* Lisitry ny Data */
-.liste-data li {
-    list-style: none;
+.featured .kpi-value small {
+    color: #c4dbe7;
+}
+
+.kpi-foot {
     display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    color: #9aa5b4;
+    font-size: 9px;
+}
+
+.trend {
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.trend.positive {
+    color: #087e64;
+    background: #e1f7ef;
+}
+
+.featured .trend.positive {
+    color: #b8ffdf;
+    background: #ffffff20;
+}
+
+.muted {
+    color: #a0aaba;
+}
+
+/* CHART LAYOUT */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(330px, .9fr);
+    gap: 16px;
+    margin-top: 19px;
+}
+
+.panel {
+    padding: 21px 22px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
+    gap: 15px;
 }
 
-.liste-data li span {
-    font-weight: bold;
-    color: #2c3e50;
+.panel-heading h2 {
+    color: #24344c;
+    font-size: 14px;
+    font-weight: 800;
 }
 
-/* CSS Bar Chart (Fanaovana Kisary) */
-.chart-container {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    height: 150px;
-    border-bottom: 2px solid #ccc;
-    padding-top: 20px;
+.panel-subtitle {
+    margin-top: 5px;
+    color: #9aa5b4;
+    font-size: 10px;
 }
+
+.pill,
+.table-count {
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #987329;
+    background: #fff6e4;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* BAR CHART */
 
 .bar-chart {
-    width: 40px;
-    background-color: #3498db;
-    border-radius: 4px 4px 0 0;
+    display: flex;
+    height: 205px;
+    margin-top: 18px;
+}
+
+.chart-y-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 12px 23px 0;
+    color: #aab4c1;
+    font-size: 9px;
+}
+
+.chart-plot {
     position: relative;
-    transition: background-color 0.3s;
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    justify-content: space-around;
+    padding: 0 12px;
 }
 
-.bar-chart:hover {
-    background-color: #2980b9;
-}
-
-/* Mampiseho ny taona eo ambanin'ny bar */
-.bar-chart::after {
-    content: attr(data-annee);
+.grid-lines {
     position: absolute;
-    bottom: -25px;
+    inset: 0 0 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.grid-lines i {
+    display: block;
+    border-top: 1px dashed #e9eef4;
+}
+
+.bar-group {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.bar {
+    position: relative;
+    width: min(46px, 55%);
+    height: var(--bar-height);
+    min-height: 10px;
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(180deg, #36c6b3, #2585c4);
+    box-shadow: 0 5px 13px #2585c422;
+    transition: .2s;
+}
+
+.bar:hover {
+    filter: brightness(1.08);
+    transform: translateY(-3px);
+}
+
+.bar-2025 {
+    background: linear-gradient(180deg, #54b7d3, #357fc0);
+}
+
+.bar-2026 {
+    background: linear-gradient(180deg, #3dcbb3, #1b9c9c);
+}
+
+.bar span {
+    position: absolute;
+    top: -19px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 0.8rem;
-    color: #7f8c8d;
+    color: #718197;
+    font-size: 9px;
+    font-weight: 700;
 }
 
-footer {
-    text-align: center;
-    margin-top: 40px;
-    color: #bdc3c7;
-    font-size: 0.9rem;
+.bar-group small {
+    color: #8996a8;
+    font-size: 9px;
 }
 
-/* Famolavolana ny Tabilao */
-.card-tabilao {
-    grid-column: 1 / -1; /* Mba hivelatra miankavanana tsara ny tabilao */
+.chart-caption {
+    margin-top: 13px;
+    color: #a0aaba;
+    font-size: 9px;
+    line-height: 1.5;
 }
 
-.table-responsive {
-    overflow-x: auto; /* Mba tsy ho simba ny pejy rehefa jerena amin'ny finday */
-    margin-top: 15px;
+/* DONUT CHART */
+
+.donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 22px 0 7px;
+}
+
+.donut-chart {
+    display: grid;
+    flex: 0 0 142px;
+    place-items: center;
+    width: 142px;
+    height: 142px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #f0c45b 0 25%,
+        #e58b50 25% 45%,
+        #9276c9 45% 60%,
+        #37b99d 60% 70%,
+        #d6dee8 70% 100%
+    );
+}
+
+.donut-hole {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: white;
+}
+
+.donut-hole strong {
+    color: #263951;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.donut-hole small {
+    margin-top: 2px;
+    color: #a1adbc;
+    font-size: 9px;
+}
+
+.legend {
+    display: grid;
+    flex: 1;
+    gap: 11px;
+    min-width: 0;
+}
+
+.legend > div {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    color: #7f8da0;
+    font-size: 9px;
+}
+
+.legend strong {
+    color: #43536a;
+    font-size: 10px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+}
+
+.vanilla { background: #f0c45b; }
+.mining { background: #e58b50; }
+.textile { background: #9276c9; }
+.tourism { background: #37b99d; }
+.other { background: #d6dee8; }
+
+/* TABLEAU PPN */
+
+.table-panel {
+    margin-top: 18px;
+}
+
+.table-heading {
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.table-count {
+    color: #6e7d91;
+    background: #f1f4f8;
+}
+
+.table-wrap {
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse; /* Manafoana ny elanelana eo amin'ny sisin'ny tabilao */
+    border-collapse: collapse;
     text-align: left;
+    white-space: nowrap;
 }
 
-th, td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #e0e0e0;
+thead {
+    background: #f7f9fc;
 }
 
 th {
-    background-color: #f8f9fa;
-    color: #2c3e50;
-    font-weight: 600;
+    padding: 12px 14px;
+    color: #8c99aa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .55px;
     text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
 }
 
-tr:hover {
-    background-color: #fcfcfc; /* Miova loko kely ny laharana rehefa lalovan'ny totozy */
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #f0f3f7;
+    color: #8793a3;
+    font-size: 10px;
 }
 
-/* Loko famantarana ny fiovan'ny data (Data Indicators) */
-.statut-fiovana {
-    font-weight: bold;
-    font-size: 0.9rem;
+tbody tr:last-child td {
+    border-bottom: 0;
 }
 
-.statut-fiovana.ambony {
-    color: #e74c3c; /* Mena raha nidangana ny vidim-piainana */
+tbody tr:hover {
+    background: #fbfcfe;
 }
 
-.statut-fiovana.ambany {
-    color: #27ae60; /* Maintso raha nidina ny vidiny */
-}
-
-.statut-fiovana.mitsangana {
-    color: #7f8c8d; /* Grise raha tsy niova */
-}
-
-/* Firafitry ny faritra misy ny kisary boribory */
-.pie-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding-top: 10px;
-}
-
-/* Famoronana ny Pie Chart amin'ny CSS conic-gradient */
-.pie-chart {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%; /* Manova ny div ho boribory */
-    background: conic-gradient(
-        #f1c40f 0% 25%,     /* Lavanila: 25% (miainga amin'ny 0 ka hatramin'ny 25) */
-        #e67e22 25% 45%,    /* Harena: 20% (25 + 20 = 45%) */
-        #9b59b6 45% 60%,    /* Textile: 15% (45 + 15 = 60%) */
-        #2ecc71 60% 70%,    /* Fizahan-tany: 10% (60 + 10 = 70%) */
-        #bdc3c7 70% 100%    /* Ny sisa rehetra: 30% (70 ka hatramin'ny 100%) */
-    );
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
-}
-
-/* Fandaminana ny fanazavana ny loko (Légende) */
-.pie-legende {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.legende-item {
+.product-name {
     display: flex;
     align-items: center;
-    font-size: 0.9rem;
-    color: #555;
+    gap: 9px;
+    color: #394b63;
 }
 
-/* Ireo tapatapany kely maneho loko eo alohan'ny soratra */
-.legende-item span {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    margin-right: 10px;
+.product-name strong {
+    font-size: 10px;
+}
+
+.product-symbol {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.rice {
+    color: #a57d28;
+    background: #fff5dd;
+}
+
+.oil {
+    color: #248caa;
+    background: #e7f6fa;
+}
+
+.sugar {
+    color: #9472c4;
+    background: #f3effb;
+}
+
+.flour {
+    color: #bd8553;
+    background: #fff1e6;
+}
+
+.current-price {
+    color: #42546c;
+    font-weight: 700;
+}
+
+.change {
     display: inline-block;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
 }
 
-/* Ny loko tsirairay avy mifanaraka amin'ny boribory */
-.loko-lavanila { background-color: #f1c40f; }
-.loko-harena { background-color: #e67e22; }
-.loko-textile { background-color: #9b59b6; }
-.loko-tourisme { background-color: #2ecc71; }
-.loko-hafa { background-color: #bdc3c7; }
+.change.up {
+    color: #c65d59;
+    background: #fff0ef;
+}
+
+.change.down {
+    color: #14866d;
+    background: #e8f8f1;
+}
+
+.change.neutral {
+    color: #8491a3;
+    background: #f1f3f6;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 2px 0;
+    color: #a2adbb;
+    font-size: 9px;
+}
+
+.footer strong {
+    color: #6e7d91;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 218px;
+    }
+
+    .main-content {
+        margin-left: 218px;
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 680px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+        padding: 15px 16px;
+    }
+
+    .brand {
+        padding: 0 4px 15px;
+    }
+
+    .side-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .side-nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+    }
+
+    .nav-link {
+        flex: 0 0 auto;
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .nav-link.active {
+        box-shadow: inset 0 -2px #27c3b0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 15px 20px;
+    }
+
+    .topbar {
+        min-height: 52px;
+    }
+
+    .topbar-right {
+        font-size: 0;
+    }
+
+    .top-avatar {
+        margin-left: 3px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 24px 0 19px;
+    }
+
+    .heading-date {
+        align-self: stretch;
+    }
+
+    .kpi-grid {
+        gap: 10px;
+    }
+
+    .kpi-card {
+        min-height: 125px;
+        padding: 14px;
+    }
+
+    .kpi-top {
+        font-size: 9px;
+    }
+
+    .kpi-value {
+        font-size: 22px;
+    }
+
+    .content-grid {
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .panel {
+        padding: 17px 14px;
+    }
+
+    .donut-layout {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .legend {
+        width: 100%;
+    }
+
+    .table-panel {
+        margin-top: 12px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+/* PETIT MOBILE */
+
+@media (max-width: 390px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+        min-height: 112px;
+    }
+
+    .breadcrumb {
+        font-size: 9px;
+    }
+}
